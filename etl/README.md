@@ -124,7 +124,7 @@ export PYTHONUTF8=1                           # Windows only
 python -m etl.pdf_text --from-db --dry-run --only OCB_SO01_PBR_D-1-3-02_PODORYS-1NP   # check: column "čiar" (lines) > 0
 python -m etl.pdf_text --from-db              # all live PDFs (write delete+insert per document, idempotent)
 ```
-PDFs are downloaded from `documents.location` (public URLs in Storage), so `SUPABASE_SERVICE_ROLE_KEY` is not needed.
+PDFs are read from our Storage, which is private (AIMforked D-304), so `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are needed too.
 
 ### Documents from IFC (D-104)
 The model carries the documentation: each `IfcDocumentInformation` is a `document` with `object_ref` =
