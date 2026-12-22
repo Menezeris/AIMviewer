@@ -108,16 +108,16 @@ def put_object(base: str, key: str, bucket: str, object_key: str, content: bytes
 
 
 def ensure_bucket(base: str, key: str) -> None:
-    """Create the public bucket `ifc/` (idempotent)."""
+    """Create the private bucket (AIMforked D-304) `ifc/` (idempotent)."""
     status, body = _request(
         "POST",
         f"{base}/storage/v1/bucket",
         key,
-        data=json.dumps({"id": BUCKET, "name": BUCKET, "public": True}).encode(),
+        data=json.dumps({"id": BUCKET, "name": BUCKET, "public": False}).encode(),
         content_type="application/json",
     )
     if status in (200, 201):
-        print(f"  bucket '{BUCKET}' vytvorený (public)")
+        print(f"  bucket '{BUCKET}' vytvorený (súkromný)")
     elif status == 409 or b"already exists" in body or b"Duplicate" in body:
         print(f"  bucket '{BUCKET}' už existuje")
     else:

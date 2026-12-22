@@ -50,7 +50,6 @@ import json
 import re
 import sys
 import tempfile
-import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -61,6 +60,7 @@ import psycopg
 from . import project as project_mod
 from .config import database_url, project_code
 from .ocr import ocr_page, ocr_unavailable
+from .stored_file import open_stored
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _SOURCE_ROOT = _REPO_ROOT / "podklady" / "FINAL"
@@ -398,7 +398,7 @@ def run_from_db(dry_run: bool, only: Optional[str], ocr: bool = True,
             for d in docs:
                 pdf_path = Path(tmp) / "doc.pdf"
                 try:
-                    with urllib.request.urlopen(d.location, timeout=60) as resp:
+                    with open_stored(d.location, timeout=60) as resp:
                         pdf_path.write_bytes(resp.read())
                     pages = extract_pages_full(pdf_path, ocr=ocr and not dry_run)
                     sizes = page_sizes(pdf_path)
